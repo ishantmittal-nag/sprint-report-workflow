@@ -10,7 +10,7 @@ dotenv.config();
 // TYPES
 // ============================================================================
 
-interface SprintData {
+interface Sprint {
     id: number;
     name: string;
     startDate: string;
@@ -222,18 +222,18 @@ function buildJqlQuery(
     issueType: string | null = null,
     resolvedKeys: string[] = []
 ): string {
-    if (issueType === "Feature" || issueType === "Dependency") {
+    if (issueType === ISSUE_TYPES.feature || issueType === ISSUE_TYPES.dependency) {
         if (resolvedKeys.length > 0) {
             return `project="${projectKey}" AND key in (${resolvedKeys.join(",")})`;
         }
         return `project="${projectKey}" AND type = "${issueType}" AND id = "0"`;
     }
 
-    if (issueType === "Defect") {
+    if (issueType === ISSUE_TYPES.defect) {
         if (resolvedKeys.length > 0) {
             return `project="${projectKey}" AND key in (${resolvedKeys.join(",")})`;
         }
-        return `project="${projectKey}" AND (type = "Bug" OR type = "Defect") AND id = "0"`;
+        return `project="${projectKey}" AND (type = "${ISSUE_TYPES.bug}" OR type = "${ISSUE_TYPES.defect}") AND id = "0"`;
     }
 
     return `project="${projectKey}" AND sprint=${sprintId}`;
@@ -259,10 +259,10 @@ function buildReportSections(
     let html = "";
 
     const sections = [
-        { title: "All Issues", jql: buildJqlQuery(projectKey, sprintId) },
-        { title: "Features Covered", jql: buildJqlQuery(projectKey, sprintId, "Feature", resolvedFeatureKeys) },
-        { title: "Dependencies Delivered", jql: buildJqlQuery(projectKey, sprintId, "Dependency", resolvedDependencyKeys) },
-        { title: "Defects Covered", jql: buildJqlQuery(projectKey, sprintId, "Defect", resolvedDefectKeys) }
+        { title: constants.SECTION_TITLES.allIssues, jql: buildJqlQuery(projectKey, sprintId) },
+        { title: constants.SECTION_TITLES.featuresCovered, jql: buildJqlQuery(projectKey, sprintId, ISSUE_TYPES.feature, resolvedFeatureKeys) },
+        { title: constants.SECTION_TITLES.dependenciesDelivered, jql: buildJqlQuery(projectKey, sprintId, ISSUE_TYPES.dependency, resolvedDependencyKeys) },
+        { title: constants.SECTION_TITLES.defectsCovered, jql: buildJqlQuery(projectKey, sprintId, ISSUE_TYPES.defect, resolvedDefectKeys) }
     ];
 
     sections.forEach(section => {
@@ -373,7 +373,7 @@ async function fetchSprintWorklogSeconds(
 
             for (const wl of worklogs) {
                 const seconds = wl.timeSpentSeconds || 0;
-                const authorName = wl.author?.displayName || "Unknown";
+                const authorName = wl.author?.displayName || constants.UNKNOWN_AUTHOR_NAME;
 
                 totalSeconds += seconds;
 
@@ -460,7 +460,7 @@ async function runPipeline(): Promise<void> {
     // ════════════════════════════════════════════════════════════════
     console.log(` Step 1: Fetching latest closed sprint from board ${JIRA_BOARD_ID}...`);
 
-    let dynamicSprint: SprintData;
+    let dynamicSprint: Sprint;
     let sprintId: number;
 
     try {
@@ -483,7 +483,7 @@ async function runPipeline(): Promise<void> {
             "latest sprint fetch"
         );
 
-        dynamicSprint = finalSprintResponse.data?.values?.[0] as SprintData;
+        dynamicSprint = finalSprintResponse.data?.values?.[0] as Sprint;
         if (!dynamicSprint?.id || !dynamicSprint?.startDate) {
             throw new Error("Sprint data is missing required fields (id, startDate).");
         }

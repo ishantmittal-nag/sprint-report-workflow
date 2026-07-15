@@ -44,6 +44,7 @@
     "hoursUnit": "h",
     "hoursLabel": "hours"
   },
+  "UNKNOWN_AUTHOR_NAME": "Unknown",
   "COL_WIDTHS": {
     "quarter": "25%",
     "threeQuarter": "75%",
