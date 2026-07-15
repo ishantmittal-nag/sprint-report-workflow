@@ -1,0 +1,17 @@
+{
+  "name": "sprint-report-pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "tsx file.ts"
+  },
+  "dependencies": {
+    "axios": "^1.7.0",
+    "dotenv": "^16.0.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.0.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  }
+}

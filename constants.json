@@ -1,0 +1,79 @@
+{
+  "ACTIVE_PROJECT_KEY": "NFRONT",
+  "JIRA_BOARD_ID": 1517,
+  "TEAM_SIZE_DEFAULT": 6,
+  "INITIAL_NOTE_TEXT": " ",
+  "STORY_POINTS_FIELD": "customfield_10008",
+  "PARENT_PAGE_ID": "2449473932",
+  "CONFLUENCE_SPACE_KEY_FALLBACK": "NEX",
+  "SPRINT_GOAL_STATUS": {
+    "colour": "Yellow",
+    "title": "LARGELY MET"
+  },
+  "OVERALL_STATUS": {
+    "colour": "Green",
+    "title": "GREEN"
+  },
+  "TEAM_NAME": "NextGen FrontEnd",
+  "TABLE_HEADERS": {
+    "sprintStartDate": "Sprint Start Date",
+    "sprintEndDate": "Sprint End Date",
+    "teamName": "Team Name",
+    "issues": "Issues",
+    "sprintGoal": "Sprint Goal",
+    "status": "Status",
+    "teamSize": "Team Size",
+    "committedStoryPoints": "Committed Story Points",
+    "deliveredStoryPoints": "Delivered Story Points",
+    "cumulativeTimeSpent": "Cumulative Time Spent",
+    "note": "Note",
+    "teamMember": "Team Member",
+    "hoursLogged": "Hours Logged"
+  },
+  "SECTION_TITLES": {
+    "hoursLoggedByTeamMember": "Hours Logged by Team Member",
+    "sprintRetrospective": "Sprint Retrospective",
+    "velocityChart": "Velocity Chart",
+    "allIssues": "All Issues",
+    "featuresCovered": "Features Covered",
+    "dependenciesDelivered": "Dependencies Delivered",
+    "defectsCovered": "Defects Covered"
+  },
+  "FALLBACKS": {
+    "noGoal": "<li>No goal defined</li>",
+    "hoursUnit": "h",
+    "hoursLabel": "hours"
+  },
+  "COL_WIDTHS": {
+    "quarter": "25%",
+    "threeQuarter": "75%",
+    "half": "50%"
+  },
+  "DONE_STATUSES": ["done", "closed", "resolved","cancelled"],
+  "ISSUE_TYPES": {
+    "feature": "Feature",
+    "dependency": "Dependency",
+    "bug": "Bug",
+    "defect": "Defect"
+  },
+  "LINK_TYPE_PARENT": "Parent",
+  
+  "CONFLUENCE_PAGE_TYPE": "page",
+  "CONFLUENCE_PAGE_STATUS": "draft",
+  "CONFLUENCE_STORAGE_REPRESENTATION": "storage",
+  "PAGE_TITLE_TEMPLATE": "Sprint {PROJECT_KEY}-{DATE} Report",
+  "CONFLUENCE_API_CONTENT_PATH": "/rest/api/content",
+  "CONFLUENCE_VIEWPAGE_PATH": "/pages/viewpage.action?pageId=",
+  "LOG_SEPARATOR_LENGTH": 70,
+  "LOG_MESSAGES": {
+    "successDraftPublished": "SUCCESS — Draft published",
+    "pageTitle": "Page Title:",
+    "contentId": "Content ID:",
+    "editorDraftLink": "Editor Draft Link:"
+  },
+  "ERROR_MESSAGES": {
+    "step5Failed": "Step 5 Failed: Could not publish page to Confluence.",
+    "step5Reason": "Reason:"
+  }
+
+}
